@@ -1,0 +1,27 @@
+[project]
+name = "csec-lint"
+version = "0.1.0"
+description = "Clang-AST security checks for C: unbounded copies, format strings, tainted lengths, unchecked allocations, size overflow, command injection. SARIF output."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["libclang==18.1.1"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.5", "bandit==1.9.4"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "E501"]
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]
