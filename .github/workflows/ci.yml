@@ -22,4 +22,4 @@ jobs:
       - name: Fixtures must match annotations exactly
         run: pytest -q
       - name: Fixtures compile as C11
-        run: for f in tests/fixtures/*.c; do clang -std=c11 -fsyntax-only -Wno-format-security "$f"; done
+        run: for f in tests/fixtures/*.c; do clang -std=gnu11 -fsyntax-only -Wno-format-security "$f"; done

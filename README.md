@@ -60,7 +60,7 @@ On macOS the Xcode SDK path is found with `xcrun`; on Linux libclang uses the sy
 - "Checked" means "appears in a condition", not "correctly bounded" (`if (n > 0)` counts).
 - C004 follows source order, not control flow, so a NULL check on only one branch still counts.
 - `strcat` can never be proven safe without knowing the destination's current length, so it is always reported.
-- C only (`-std=c11`); C++ would need different rules.
+- C only (parsed as `-std=gnu11`, the dialect GCC and Clang default to); C++ would need different rules.
 
 ## License
 

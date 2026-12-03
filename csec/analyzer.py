@@ -371,7 +371,7 @@ def analyze(path: str | Path, extra_args: list[str] | None = None, strict: bool 
     for code it never saw.
     """
     path = str(path)
-    tu = ci.Index.create().parse(path, args=["-std=c11", *system_include_args(), *(extra_args or [])])
+    tu = ci.Index.create().parse(path, args=["-std=gnu11", *system_include_args(), *(extra_args or [])])
     errors = [d for d in tu.diagnostics if d.severity >= ci.Diagnostic.Error]
     if errors:
         msg = "; ".join(f"{d.location.line}: {d.spelling}" for d in errors[:3])
